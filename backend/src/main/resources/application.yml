@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smartsplit-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartsplit}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  ai:
+    openai:
+      api-key: ${SPRING_AI_API_KEY:placeholder-key}
