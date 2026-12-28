@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ExpenseRepository extends JpaRepository<Expense, UUID> {
 
-    List<Expense> findByGroupIdOrderByExpenseDateDesc(UUID groupId);
+    List<Expense> findByGroupIdOrderByExpenseDateDescCreatedAtDesc(UUID groupId);
 
     List<Expense> findByPaidById(UUID paidById);
 }
