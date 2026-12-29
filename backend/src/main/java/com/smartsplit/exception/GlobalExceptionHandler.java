@@ -65,6 +65,14 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(AiParsingException.class)
+    public ResponseEntity<ApiErrorResponse> handleAiParsingFailure(
+            AiParsingException ex,
+            HttpServletRequest request
+    ) {
+        return build(HttpStatus.BAD_GATEWAY, ex.getMessage(), request);
+    }
+
     private ResponseEntity<ApiErrorResponse> build(
             HttpStatus status,
             String message,
